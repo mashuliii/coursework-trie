@@ -1,0 +1,5 @@
+dictionary_type,dictionary_size,node_count,memory_bytes,lookup_time_us,next_tokens_time_us
+short,500,1375,346052,0.3782,0.36839999999999995
+long,500,8374,2375762,0.9198,0.7175
+shared_prefix,500,3381,927792,0.7577,0.7573
+distinct_prefix,500,5527,1550708,0.533,0.4193

@@ -1,0 +1,7 @@
+noise_weight,mode,runs,valid_results,valid_percent,average_time_us,average_steps
+1,unconstrained,1000,0,0.0,53.4272,10.658
+1,constrained,1000,1000,100.0,92.3498,12.439
+5,unconstrained,1000,0,0.0,69.7764,12.913
+5,constrained,1000,1000,100.0,96.29169999999999,12.279
+10,unconstrained,1000,0,0.0,74.2591,14.329
+10,constrained,1000,1000,100.0,91.50160000000001,12.426

@@ -1,0 +1,91 @@
+\documentclass{timcw}
+\usepackage{fontspec}
+\setmainfont[Script=Cyrillic]{Arial}
+\setmonofont{Arial}
+\newfontfamily\titlefont[Script=Cyrillic]{Times New Roman}
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black}
+\captionsetup{labelsep=period}
+\setlength{\emergencystretch}{2em}
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{16pt}{19pt}\selectfont}
+  {\thechapter}{0.75em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{1.5\baselineskip}
+\begin{document}
+\begin{titlepage}
+\titlefont
+\begin{center}
+\begin{minipage}[c]{0.14\textwidth}
+\centering\includegraphics[width=0.95\linewidth]{images/tim-logo.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.82\textwidth}
+\centering\scriptsize
+\textbf{МИНИСТЕРСТВО СЕЛЬСКОГО ХОЗЯЙСТВА РОССИЙСКОЙ ФЕДЕРАЦИИ}\\[2mm]
+Федеральное государственное бюджетное образовательное учреждение высшего образования\\[1mm]
+\textbf{«РОССИЙСКИЙ ГОСУДАРСТВЕННЫЙ АГРАРНЫЙ УНИВЕРСИТЕТ --\\
+МСХА имени К. А. Тимирязева»}
+\end{minipage}
+\end{center}
+\vspace{2mm}
+\noindent\rule{\textwidth}{0.5pt}\\[-1.4ex]
+\rule{\textwidth}{0.5pt}
+\begin{center}\small
+Институт экономики и управления АПК\\
+Кафедра прикладной информатики\\[2mm]
+Учебная дисциплина: Алгоритмизация и программирование
+\end{center}
+\vspace{0.9cm}
+\begin{center}
+{\Large\bfseries КУРСОВАЯ РАБОТА\par}
+\vspace{8mm}
+{\large на тему:\par}
+\vspace{4mm}
+{\large\bfseries «Ограниченная генерация текста на основе префиксного дерева\\
+допустимых последовательностей»\par}
+\end{center}
+\vspace{0.6cm}
+\begin{flushright}
+\begin{minipage}{0.58\textwidth}\normalsize
+Направление: «Прикладная информатика: программные решения для бизнеса»\\[5mm]
+Выполнила: Белова Мария\\
+студентка 2 курса группы ДЭ 18-25\\[4mm]
+Дата регистрации на кафедре: \rule{4cm}{0.4pt}\\[3mm]
+Допущена к защите: \rule{4.7cm}{0.4pt}\\[3mm]
+\hspace*{-2.2cm}{\small Руководитель: \rule{2.2cm}{0.4pt} \mbox{Калитвин Владимир Анатольевич}}\\[-1mm]
+\hspace*{-2.2cm}\scriptsize учёная степень, учёное звание\\[4mm]
+Члены комиссии:\\[-1mm]
+\rule{3.6cm}{0.4pt}\hfill\rule{1.5cm}{0.4pt}\\[-1mm]
+\hfill\scriptsize учёная степень, учёное звание, ФИО\hspace{7mm}подпись\\[2mm]
+\rule{3.6cm}{0.4pt}\hfill\rule{1.5cm}{0.4pt}\\[2mm]
+\rule{3.6cm}{0.4pt}\hfill\rule{1.5cm}{0.4pt}\\[5mm]
+Оценка \rule{3.8cm}{0.4pt}\\[3mm]
+Дата защиты \rule{3.4cm}{0.4pt}
+\end{minipage}
+\end{flushright}
+\vfill
+\begin{center}Москва, 2026\end{center}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+\input{chapters/introduction}
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/conclusion}
+\input{chapters/references}
+\appendix
+\input{chapters/appendix}
+\end{document}

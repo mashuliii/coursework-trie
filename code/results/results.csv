@@ -1,0 +1,11 @@
+dictionary_size,mode,runs,valid_results,valid_percent,average_time_us,trie_nodes,trie_memory_bytes
+1,unconstrained,1000,0,0.0,31.0266,7,2016
+1,constrained,1000,1000,100.0,31.1602,7,2016
+2,unconstrained,1000,0,0.0,35.438300000000005,15,4424
+2,constrained,1000,1000,100.0,42.5779,15,4424
+3,unconstrained,1000,0,0.0,37.5211,24,7148
+3,constrained,1000,1000,100.0,51.037699999999994,24,7148
+4,unconstrained,1000,0,0.0,53.9201,37,11110
+4,constrained,1000,1000,100.0,72.6364,37,11110
+5,unconstrained,1000,0,0.0,57.317800000000005,50,15072
+5,constrained,1000,1000,100.0,89.5483,50,15072

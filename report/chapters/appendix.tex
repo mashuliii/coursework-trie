@@ -1,0 +1,66 @@
+\chapter*{ПРИЛОЖЕНИЕ А. ИНСТРУКЦИЯ ПО ЗАПУСКУ}
+\addcontentsline{toc}{chapter}{ПРИЛОЖЕНИЕ А. ИНСТРУКЦИЯ ПО ЗАПУСКУ}
+\begin{verbatim}
+cd code
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m src.main `
+  --dictionary data/allowed_strings.txt `
+  --runs 1000 `
+  --max-length 30 `
+  --seed 42 `
+  --comparison-runs 1000
+\end{verbatim}
+После запуска в папке \texttt{results/} создаются четыре CSV-файла и пять графиков. Модульные проверки выполняются фреймворком \texttt{pytest} \cite{pytest}.
+
+\chapter*{ПРИЛОЖЕНИЕ Б. ЛИСТИНГ ОСНОВНОГО КОДА}
+\addcontentsline{toc}{chapter}{ПРИЛОЖЕНИЕ Б. ЛИСТИНГ ОСНОВНОГО КОДА}
+Ниже приведены сокращённые фрагменты, отражающие ключевую логику программы. Полные исходные тексты находятся в папке \texttt{code/src/}.
+\begin{verbatim}
+def insert(self, word: str) -> None:
+    node = self.root
+    for character in word:
+        if character not in node.children:
+            node.children[character] = TrieNode()
+            self._node_count += 1
+        node = node.children[character]
+    if not node.is_end_of_word:
+        node.is_end_of_word = True
+        self._word_count += 1
+\end{verbatim}
+
+\clearpage
+\begin{verbatim}
+def mask_probabilities(probabilities, allowed_tokens):
+    allowed = set(allowed_tokens)
+    masked = {
+        token: probability if token in allowed else 0.0
+        for token, probability in probabilities.items()
+    }
+    total = sum(masked.values())
+    # Проверка: разрешённые токены имеют вероятность
+    if total <= 0:
+        raise ValueError("No allowed token")
+    return {token: probability / total for token, probability in masked.items()}
+\end{verbatim}
+
+\clearpage
+\begin{verbatim}
+def generate_constrained(self) -> str:
+    result: list[str] = []
+    for _ in range(self.max_length):
+        prefix = "".join(result)
+        allowed = self.trie.allowed_next_tokens(prefix, END_TOKEN)
+        # Проверка: префикс имеет продолжение
+        if not allowed:
+            raise RuntimeError("Invalid prefix")
+        probabilities = self.model.next_probabilities(prefix)
+        masked = mask_probabilities(probabilities, allowed)
+        token = self.model.sample(masked)
+        if token == END_TOKEN:
+            return prefix
+        result.append(token)
+    # Проверка: длина результата не превышает max_length
+\end{verbatim}
+
+Полные исходные тексты, включая сравнительный эксперимент, находятся в папке \texttt{code/src/}.
